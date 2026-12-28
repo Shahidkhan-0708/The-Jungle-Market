@@ -1,26 +1,26 @@
 # 🌿 The Jungle Market
 
-**Bridging the Digital Literacy Gap for Rural Artisans via Zero-Instruction AI Architecture.**
+**A voice-first marketplace prototype for rural artisans in India.**
 
-The Jungle Market is a next-generation, ONDC-compliant e-commerce platform designed to empower grassroots artisans in India. By utilizing edge-based Speech Recognition and Multimodal AI, we allow rural makers to publish premium, globally discoverable crafts using only their natural voice and a single raw photograph—completely eliminating the need for complex forms or digital literacy.
+The Jungle Market helps rural makers draft craft listings from their natural voice and a single raw photograph, instead of filling complex forms. It includes Beckn/ONDC-style search/select/init route handlers in code; formal ONDC network compliance/certification is **not yet verified** and remains on the roadmap.
 
 ---
 
-## ✨ Core AI Integrations
+## ✨ Core Features (status-labeled)
 
-* **🎙️ Voice-to-Listing AI Scribe:** Artisans speak naturally in their regional dialect. The native Web Speech API transcribes the audio on the edge, and the Gemini 2.5 API structures it into a pristine ONDC-compliant listing (Title, Category, Materials, Story).
-* **📸 AI Image Metrology & Background Removal:** A custom local ML pipeline (`rembg` + PyTorch) automatically isolates the craft from cluttered workbench backgrounds and estimates physical dimensions (L x W x H) for logistics metadata.
+* **🎙️ Voice-to-Listing AI Scribe (implemented, browser-dependent):** The native Web Speech API transcribes artisan speech in the browser (Chrome-family browsers; microphone permission required), and the `/api/analyze-craft` route structures transcript + photo into a listing draft (Title, Category, Materials, Story) via a local ML server when available, otherwise an LLM API fallback. End-to-end quality depends on browser, microphone, and configured API keys.
+* **📸 AI Image Analysis & Background Removal (implemented, optional ML backend):** A local ML pipeline (`rembg` + PyTorch, optional `ml` extras) can isolate the craft from workbench backgrounds; dimension/price fields in the listing draft are model estimates, not measured metrology.
 * **🤖 Generative UI Chatbot:** An interactive AI assistant that streams live React components (Product Cards, Pricing Spectrums) directly into the chat interface for urban buyers.
-* **⚖️ Fair Pricing Valuation:** A custom CatBoost (`.cbm`) machine learning model cross-references artisan crafts against market data to guarantee a fair minimum payout (e.g., P50 Fair, P80 Premium).
-* **🛋️ 3D & AR Previews:** React Three Fiber integration allowing buyers to view premium `.glb` craft models in 3D and project them into their physical space via Augmented Reality.
+* **⚖️ Fair Pricing (roadmap / unverified):** CatBoost is declared as an optional ML dependency and pricing design docs exist, but no trained `.cbm` model or training/evaluation data is committed in this repo yet, so no payout guarantee is claimed.
+* **🛋️ 3D Preview (implemented) & AR (roadmap):** React Three Fiber renders `.glb` craft models in 3D when a model URL is provided (procedural fallback otherwise). The AR button is currently a placeholder alert; WebXR/QuickLook projection is not implemented yet.
 
 ---
 
 ## 🏗️ Architecture
 
-We employ a highly resilient **Hybrid Machine Learning Architecture**:
+We employ a **Hybrid Machine Learning Architecture**:
 1. **Primary Pipeline (Local Cloud):** The Next.js frontend routes heavy tasks to our dedicated Python FastAPI server (CatBoost, PyTorch) for highly specialized predictions.
-2. **Fallback Pipeline (Gemini Cloud):** If the local server is down or times out, the backend instantly and seamlessly falls back to the Google Gemini API to ensure 100% platform uptime.
+2. **Fallback Pipeline (LLM Cloud):** If the local ML server is down or times out (6s), the analyze route falls back to an LLM API. This improves resilience; no uptime percentage is claimed or measured yet.
 
 ---
 

@@ -1,5 +1,6 @@
 # Dependencies
-node_modules
+**/node_modules/
+.pnpm-store/
 venv/
 .venv/
 
@@ -26,6 +27,8 @@ __pycache__/
 # Env Files
 .env
 .env.local
+.env.*
+!.env.example
 
 # Tools & Configs
 .vercel
